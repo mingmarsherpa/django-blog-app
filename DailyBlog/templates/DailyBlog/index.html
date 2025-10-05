@@ -1,0 +1,22 @@
+<!-- blog/templates/blog/index.html -->
+{% extends "base.html" %}
+{% block page_title %}
+    <h1>Blog Posts</h1>
+{% endblock page_title %}
+
+{% block page_content %}
+    {% block posts %}
+        {% for post in posts %}
+            <h3><a href="{% url 'blog_detail' post.pk %}">{{ post.title }}</a></h3>
+            <small>
+                {{ post.created_on.date }} | Categories:
+                {% for category in post.Categories.all %}
+                    <a href="{% url 'blog_category' category.title %}">
+                        {{ category.title}}
+                    </a>
+                {% endfor %}
+            </small>
+            <p>{{ post.description | slice:":400" }}...</p>
+        {% endfor %}
+    {% endblock posts %}
+{% endblock page_content %}
